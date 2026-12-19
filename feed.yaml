@@ -1,0 +1,10 @@
+title: "Podcast Title"
+subtitle: "Podcast subtitle"
+author: "Podcast Author"
+description: "Description of the podcast."
+link: "https://example.com"
+image: "/images/podcast.jpg"
+language: "en-us"
+category: "Technology"
+format: "audio/mpeg"
+item: []
