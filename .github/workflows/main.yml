@@ -1,27 +1,33 @@
 name: Generate Podcast feed
 on: [push]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout Repo
-        uses: actions/checkou@v3
+        uses: actions/checkout@v3
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
       - name: Install Dependencies
         run: |
-          python -m install --upgrade pip
-          pip install payyaml
+          python -m pip install --upgrade pip
+          python -m pip install PyYAML
       - name: run Feed generator
         run: python feed.py
       - name: push repo
         run: |
           git config user.name rahuldivyanja
           git config user.email rahuldivyanja@gmail.com
-          git add
-          git commit -m "Modified Feed"
-          git push
+          git add podcast.xml
+          if git diff --cached --quiet; then
+            echo "Podcast feed is unchanged."
+          else
+            git commit -m "Modified Feed"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
           
         
